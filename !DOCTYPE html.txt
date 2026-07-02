@@ -1,0 +1,746 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Festival Mei Mundo — Onde as Vozes se Encontram</title>
+<meta name="description" content="Festival Mei Mundo — Onde as Vozes se Encontram. Festival cultural da UFPB no Centro Histórico de João Pessoa: música, arte e diversidade." />
+
+<!-- ============================================================
+     FESTIVAL MEI MUNDO — Onde as Vozes se Encontram
+     Site one-page seguindo o Manual de Marca (2026)
+
+     ONDE SUBSTITUIR OS CONTEÚDOS:
+     1. LOGO .......... procure por "SUBSTITUA-LOGO" (hero)
+     2. FOTOS ......... procure por "SUBSTITUA-FOTO" (galeria)
+     3. PARCEIROS ..... procure por "SUBSTITUA-PARCEIRO"
+     4. DATAS/TEXTOS .. procure por "EDITE-AQUI"
+     ============================================================ -->
+
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+<style>
+/* ================= TOKENS — Paleta oficial do manual ================= */
+:root{
+  --laranja:#FD8616;   /* cor principal — pôr do sol, calor humano */
+  --rosa:#FA51A2;      /* contemporâneo, artístico */
+  --verde:#BEF424;     /* natureza, coqueirais */
+  --roxo:#A609F0;      /* criatividade, pluralidade */
+  --violeta:#7B46F8;   /* dinamismo, movimento */
+  --preto:#111111;
+  --branco:#FFFFFF;
+
+  --display:'Archivo Black', sans-serif;
+  --texto:'Inter', sans-serif;
+
+  --pad-secao: clamp(4rem, 9vw, 7.5rem);
+  --pad-lateral: clamp(1.25rem, 5vw, 4rem);
+  --raio: 22px;
+}
+
+*{ margin:0; padding:0; box-sizing:border-box; }
+html{ scroll-behavior:smooth; }
+body{
+  font-family:var(--texto);
+  color:var(--preto);
+  background:var(--branco);
+  line-height:1.6;
+  overflow-x:hidden;
+}
+img{ max-width:100%; display:block; }
+a{ color:inherit; }
+
+h1,h2,h3{ font-family:var(--display); font-weight:400; line-height:1.05; text-transform:uppercase; }
+
+.secao{ padding:var(--pad-secao) var(--pad-lateral); position:relative; overflow:hidden; }
+.miolo{ max-width:1180px; margin:0 auto; position:relative; z-index:2; }
+
+/* Etiqueta de seção (eyebrow) */
+.etiqueta{
+  display:inline-flex; align-items:center; gap:.55rem;
+  font-weight:700; font-size:.8rem; letter-spacing:.14em; text-transform:uppercase;
+  padding:.45rem 1rem; border-radius:999px; margin-bottom:1.4rem;
+}
+.etiqueta svg{ width:14px; height:14px; }
+
+/* ================= NAVEGAÇÃO ================= */
+.nav{
+  position:fixed; top:0; left:0; right:0; z-index:100;
+  background:var(--preto); color:var(--branco);
+  display:flex; align-items:center; justify-content:space-between;
+  padding:.85rem var(--pad-lateral);
+}
+.nav-marca{
+  font-family:var(--display); font-size:1.05rem; letter-spacing:.02em;
+  text-decoration:none; display:flex; align-items:center; gap:.5rem;
+}
+.nav-marca .estrela{ width:18px; height:18px; }
+.nav-links{ display:flex; gap:1.6rem; list-style:none; align-items:center; }
+.nav-links a{
+  text-decoration:none; font-weight:600; font-size:.9rem; position:relative; padding:.2rem 0;
+}
+.nav-links a::after{
+  content:""; position:absolute; left:0; bottom:-2px; height:3px; width:0;
+  background:var(--verde); transition:width .25s ease;
+}
+.nav-links a:hover::after, .nav-links a:focus-visible::after{ width:100%; }
+.nav-insta{
+  background:var(--verde); color:var(--preto)!important; border-radius:999px;
+  padding:.45rem 1.1rem!important; font-weight:700;
+  transition:transform .2s ease, background .2s ease;
+}
+.nav-insta:hover{ background:var(--rosa); color:var(--branco)!important; transform:rotate(-2deg) scale(1.04); }
+.nav-insta::after{ display:none; }
+
+.nav-botao{
+  display:none; background:none; border:0; color:var(--branco); cursor:pointer; padding:.4rem;
+}
+.nav-botao svg{ width:26px; height:26px; }
+
+@media (max-width:820px){
+  .nav-botao{ display:block; }
+  .nav-links{
+    position:fixed; top:56px; left:0; right:0;
+    background:var(--preto); flex-direction:column; gap:0;
+    max-height:0; overflow:hidden; transition:max-height .3s ease;
+  }
+  .nav-links.aberto{ max-height:420px; }
+  .nav-links li{ width:100%; text-align:center; }
+  .nav-links a{ display:block; padding:1rem; }
+  .nav-insta{ margin:1rem auto; display:inline-block; }
+}
+
+/* ================= HERO ================= */
+.hero{
+  background:var(--verde);
+  min-height:100svh;
+  display:flex; flex-direction:column; justify-content:center;
+  padding:7rem var(--pad-lateral) 0;
+  position:relative; overflow:hidden;
+}
+.hero-miolo{ max-width:1180px; margin:0 auto; width:100%; position:relative; z-index:3; text-align:center; }
+
+.hero-eyebrow{
+  font-weight:700; letter-spacing:.22em; text-transform:uppercase; font-size:clamp(.75rem,1.6vw,.95rem);
+  color:var(--roxo); margin-bottom:1.2rem;
+}
+
+/* Logo — SUBSTITUA-LOGO: troque o conteúdo do bloco abaixo por
+   <img src="logo-mei-mundo.png" alt="Festival Mei Mundo — Onde as Vozes se Encontram">
+   (usar arquivo PNG original da marca, sem sombras nem efeitos) */
+.hero-logo{
+  width:min(300px, 62vw); margin:0 auto 1.6rem; aspect-ratio:16/10;
+  border:3px dashed var(--roxo); border-radius:var(--raio);
+  display:flex; align-items:center; justify-content:center;
+  color:var(--roxo); font-weight:700; font-size:.85rem; text-transform:uppercase; letter-spacing:.08em;
+  background:rgba(255,255,255,.35);
+}
+
+/* Título com letras coloridas — eco do letreiro eclético do logotipo */
+.hero h1{
+  font-size:clamp(2.4rem, 8.5vw, 6.4rem);
+  letter-spacing:-.01em;
+}
+.hero h1 .linha{ display:block; }
+.hero h1 .l-roxo{ color:var(--roxo); }
+.hero h1 .l-rosa{ color:var(--rosa); }
+.hero h1 .l-laranja{ color:var(--laranja); }
+.hero h1 .torto-a{ display:inline-block; transform:rotate(-4deg); }
+.hero h1 .torto-b{ display:inline-block; transform:rotate(3deg); }
+
+.hero-sub{
+  max-width:560px; margin:1.4rem auto 2.2rem;
+  font-size:clamp(1rem, 2vw, 1.15rem); font-weight:500;
+}
+
+.hero-acoes{ display:flex; gap:1rem; justify-content:center; flex-wrap:wrap; padding-bottom:3rem; }
+.botao{
+  font-family:var(--texto); font-weight:700; font-size:1rem;
+  text-decoration:none; border-radius:999px; padding:.95rem 2rem;
+  display:inline-block; border:3px solid var(--preto);
+  transition:transform .2s ease, box-shadow .2s ease;
+}
+.botao:hover, .botao:focus-visible{ transform:translate(-3px,-3px); box-shadow:5px 5px 0 var(--preto); }
+.botao-cheio{ background:var(--roxo); color:var(--branco); border-color:var(--roxo); }
+.botao-cheio:hover{ box-shadow:5px 5px 0 var(--rosa); }
+.botao-vazado{ background:transparent; color:var(--preto); }
+
+/* Formas decorativas do hero (estrelas do manual) */
+.forma{ position:absolute; z-index:1; }
+.hero .estrela-1{ width:clamp(120px,22vw,300px); top:8%; left:-4%; transform:rotate(-14deg); }
+.hero .estrela-2{ width:clamp(100px,18vw,240px); bottom:6%; right:-3%; transform:rotate(18deg); }
+.hero .sol-1{ width:clamp(90px,14vw,180px); top:14%; right:6%; animation:girar 32s linear infinite; }
+.hero .cacto-1{ width:clamp(60px,9vw,110px); bottom:10%; left:6%; }
+@keyframes girar{ to{ transform:rotate(360deg); } }
+
+/* ================= FAIXA MARQUEE ================= */
+.faixa{
+  background:var(--preto); color:var(--branco);
+  padding:1rem 0; overflow:hidden; white-space:nowrap;
+}
+.faixa-trilho{ display:inline-flex; gap:2.5rem; animation:rolar 26s linear infinite; will-change:transform; }
+.faixa span{
+  font-family:var(--display); font-size:1.05rem; text-transform:uppercase; letter-spacing:.04em;
+  display:inline-flex; align-items:center; gap:2.5rem;
+}
+.faixa .ponto{ color:var(--verde); }
+@keyframes rolar{ from{ transform:translateX(0); } to{ transform:translateX(-50%); } }
+
+/* ================= SOBRE ================= */
+.sobre{ background:var(--laranja); color:var(--preto); }
+.sobre .etiqueta{ background:var(--preto); color:var(--verde); }
+.sobre-grade{ display:grid; grid-template-columns:1.1fr .9fr; gap:3.5rem; align-items:center; }
+.sobre h2{ font-size:clamp(1.9rem, 4.5vw, 3.2rem); margin-bottom:1.4rem; color:var(--branco); }
+.sobre p{ font-size:1.06rem; margin-bottom:1rem; max-width:56ch; font-weight:500; }
+.sobre p strong{ color:var(--roxo); }
+.sobre-icones{
+  display:grid; grid-template-columns:repeat(2,1fr); gap:1.4rem;
+}
+.sobre-icone{
+  background:var(--branco); border-radius:var(--raio); padding:1.6rem 1.2rem;
+  text-align:center; transition:transform .25s ease;
+}
+.sobre-icone:hover{ transform:rotate(-2deg) scale(1.03); }
+.sobre-icone svg{ width:64px; height:64px; margin:0 auto .8rem; }
+.sobre-icone p{ font-size:.85rem; font-weight:700; margin:0; text-transform:uppercase; letter-spacing:.06em; }
+.sobre .cacto-2{ width:clamp(70px,9vw,120px); top:6%; right:3%; opacity:.9; }
+@media (max-width:880px){ .sobre-grade{ grid-template-columns:1fr; } }
+
+/* ================= INFORMAÇÕES ================= */
+.info{ background:var(--violeta); color:var(--branco); }
+.info .etiqueta{ background:var(--verde); color:var(--preto); }
+.info h2{ font-size:clamp(1.9rem, 4.5vw, 3.2rem); margin-bottom:2.6rem; }
+.info h2 em{ font-style:normal; color:var(--verde); }
+.cartoes{ display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:1.5rem; }
+.cartao{
+  border-radius:var(--raio); padding:2rem 1.6rem; color:var(--preto);
+  transition:transform .25s ease; position:relative; overflow:hidden;
+}
+.cartao:hover{ transform:translateY(-8px) rotate(-1deg); }
+.cartao svg{ width:52px; height:52px; margin-bottom:1rem; }
+.cartao h3{ font-size:1.15rem; margin-bottom:.6rem; }
+.cartao p{ font-size:.95rem; font-weight:500; }
+.c-verde{ background:var(--verde); }
+.c-rosa{ background:var(--rosa); color:var(--branco); }
+.c-laranja{ background:var(--laranja); }
+.c-branco{ background:var(--branco); }
+.info .sol-2{ width:clamp(100px,15vw,200px); bottom:-4%; left:-3%; opacity:.35; }
+
+/* ================= GALERIA ================= */
+.galeria{ background:var(--rosa); color:var(--branco); }
+.galeria .etiqueta{ background:var(--preto); color:var(--rosa); }
+.galeria h2{ font-size:clamp(1.9rem, 4.5vw, 3.2rem); margin-bottom:.8rem; }
+.galeria-sub{ font-weight:500; margin-bottom:2.4rem; max-width:52ch; }
+.galeria-grade{
+  display:grid; grid-template-columns:repeat(auto-fill,minmax(230px,1fr));
+  gap:1.1rem;
+}
+/* SUBSTITUA-FOTO: troque cada <div class="foto-vazia">…</div> por
+   <img src="foto-2025-01.jpg" alt="Descrição da foto" loading="lazy">
+   dentro do mesmo <button class="foto"> */
+.foto{
+  border:0; padding:0; cursor:pointer; border-radius:var(--raio); overflow:hidden;
+  aspect-ratio:4/3; position:relative; background:none; display:block; width:100%;
+  transition:transform .25s ease;
+}
+.foto:hover, .foto:focus-visible{ transform:scale(1.03) rotate(-1deg); }
+.foto img{ width:100%; height:100%; object-fit:cover; }
+.foto-vazia{
+  width:100%; height:100%;
+  display:flex; flex-direction:column; align-items:center; justify-content:center; gap:.5rem;
+  font-weight:700; font-size:.8rem; text-transform:uppercase; letter-spacing:.08em;
+  color:var(--branco); border:3px dashed rgba(255,255,255,.7); border-radius:var(--raio);
+}
+.foto-vazia svg{ width:38px; height:38px; opacity:.9; }
+.fv-1{ background:var(--roxo); } .fv-2{ background:var(--laranja); }
+.fv-3{ background:var(--violeta); } .fv-4{ background:var(--verde); color:var(--preto); }
+.fv-4{ border-color:rgba(17,17,17,.5); }
+.foto-ano{
+  position:absolute; top:.8rem; left:.8rem;
+  background:var(--preto); color:var(--branco);
+  font-family:var(--display); font-size:.78rem; padding:.3rem .7rem; border-radius:999px;
+}
+
+/* Lightbox */
+.lightbox{
+  position:fixed; inset:0; background:rgba(17,17,17,.92); z-index:200;
+  display:none; align-items:center; justify-content:center; padding:2rem;
+}
+.lightbox.ativo{ display:flex; }
+.lightbox img, .lightbox .foto-vazia{
+  max-width:min(900px,92vw); max-height:82vh; border-radius:var(--raio);
+}
+.lightbox .foto-vazia{ width:min(700px,88vw); aspect-ratio:4/3; height:auto; }
+.lightbox-fechar{
+  position:absolute; top:1.2rem; right:1.4rem;
+  background:var(--verde); border:0; border-radius:999px; width:48px; height:48px;
+  font-size:1.4rem; font-weight:700; cursor:pointer; color:var(--preto);
+}
+
+/* ================= PARCEIROS ================= */
+.parceiros{ background:var(--branco); color:var(--preto); }
+.parceiros .etiqueta{ background:var(--roxo); color:var(--branco); }
+.parceiros h2{ font-size:clamp(1.9rem, 4.5vw, 3.2rem); margin-bottom:.8rem; }
+.parceiros h2 em{ font-style:normal; color:var(--laranja); }
+.parceiros-sub{ font-weight:500; margin-bottom:2.6rem; max-width:56ch; }
+.parceiros-categoria{ margin-bottom:2.6rem; }
+.parceiros-categoria h3{
+  font-family:var(--texto); font-weight:700; font-size:.85rem;
+  text-transform:uppercase; letter-spacing:.14em; margin-bottom:1.2rem;
+  display:flex; align-items:center; gap:.8rem;
+}
+.parceiros-categoria h3::after{ content:""; flex:1; height:3px; border-radius:3px; }
+.cat-realizacao h3{ color:var(--roxo); } .cat-realizacao h3::after{ background:var(--roxo); }
+.cat-patrocinio h3{ color:var(--rosa); } .cat-patrocinio h3::after{ background:var(--rosa); }
+.cat-apoio h3{ color:var(--laranja); } .cat-apoio h3::after{ background:var(--laranja); }
+.logos{ display:grid; grid-template-columns:repeat(auto-fill,minmax(160px,1fr)); gap:1.1rem; }
+/* SUBSTITUA-PARCEIRO: troque cada <div class="logo-vazio">…</div> por
+   <img src="logo-parceiro.png" alt="Nome do parceiro" loading="lazy">
+   dentro do mesmo <div class="logo-caixa"> */
+.logo-caixa{
+  border:2px solid #e4e4e4; border-radius:16px; aspect-ratio:16/9;
+  display:flex; align-items:center; justify-content:center; padding:1rem;
+  filter:grayscale(1); opacity:.7;
+  transition:filter .25s ease, opacity .25s ease, transform .25s ease, border-color .25s ease;
+}
+.logo-caixa:hover{ filter:grayscale(0); opacity:1; transform:translateY(-4px); border-color:var(--verde); }
+.logo-caixa img{ max-height:100%; object-fit:contain; }
+.logo-vazio{ font-weight:700; font-size:.75rem; text-transform:uppercase; letter-spacing:.08em; color:#999; text-align:center; }
+.parceiros-cta{
+  margin-top:1.5rem; background:var(--verde); border-radius:var(--raio);
+  padding:2rem; display:flex; align-items:center; justify-content:space-between; gap:1.5rem; flex-wrap:wrap;
+}
+.parceiros-cta p{ font-weight:700; font-size:1.1rem; max-width:40ch; }
+
+/* ================= RODAPÉ ================= */
+.rodape{ background:var(--preto); color:var(--branco); padding:4rem var(--pad-lateral) 2rem; position:relative; overflow:hidden; }
+.rodape-grade{
+  max-width:1180px; margin:0 auto; display:grid;
+  grid-template-columns:1.2fr .8fr .8fr; gap:2.5rem; position:relative; z-index:2;
+}
+.rodape h3{ font-size:1.3rem; margin-bottom:1rem; }
+.rodape h3 .v{ color:var(--verde); } .rodape h3 .r{ color:var(--rosa); }
+.rodape p, .rodape a{ font-size:.95rem; color:#cfcfcf; text-decoration:none; }
+.rodape a:hover{ color:var(--verde); }
+.rodape ul{ list-style:none; display:grid; gap:.5rem; }
+.rodape-insta{
+  display:inline-flex; align-items:center; gap:.6rem;
+  background:var(--rosa); color:var(--branco)!important; font-weight:700;
+  border-radius:999px; padding:.7rem 1.4rem; margin-top:.8rem;
+  transition:transform .2s ease;
+}
+.rodape-insta:hover{ transform:rotate(-2deg) scale(1.05); color:var(--branco)!important; }
+.rodape-insta svg{ width:18px; height:18px; }
+.rodape-fim{
+  max-width:1180px; margin:3rem auto 0; padding-top:1.5rem;
+  border-top:1px solid #333; font-size:.82rem; color:#8a8a8a;
+  display:flex; justify-content:space-between; flex-wrap:wrap; gap:.6rem;
+  position:relative; z-index:2;
+}
+.rodape .coqueiro-1{ width:clamp(90px,12vw,150px); right:3%; bottom:-6%; opacity:.28; }
+@media (max-width:820px){ .rodape-grade{ grid-template-columns:1fr; } }
+
+/* ================= ANIMAÇÃO DE ENTRADA ================= */
+.revelar{ opacity:0; transform:translateY(28px); transition:opacity .7s ease, transform .7s ease; }
+.revelar.visivel{ opacity:1; transform:none; }
+
+/* Acessibilidade */
+:focus-visible{ outline:3px solid var(--roxo); outline-offset:3px; }
+@media (prefers-reduced-motion:reduce){
+  html{ scroll-behavior:auto; }
+  *{ animation:none!important; transition:none!important; }
+  .revelar{ opacity:1; transform:none; }
+}
+</style>
+</head>
+<body>
+
+<!-- ================= SVG DOS SÍMBOLOS DA MARCA (reutilizáveis) ================= -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <!-- Estrela (elemento do logotipo) -->
+    <symbol id="s-estrela" viewBox="0 0 100 100">
+      <path d="M50 2 L61 36 L98 36 L68 58 L79 94 L50 71 L21 94 L32 58 L2 36 L39 36 Z"/>
+    </symbol>
+    <!-- Sol -->
+    <symbol id="s-sol" viewBox="0 0 120 120">
+      <path fill="#FD8616" d="M60 4 L69 30 L92 14 L88 42 L116 40 L94 58 L118 72 L90 76 L102 102 L74 92 L72 118 L58 94 L42 116 L40 88 L14 98 L30 74 L2 66 L28 54 L10 32 L38 38 L40 10 L56 32 Z"/>
+      <circle fill="#BEF424" cx="60" cy="60" r="26"/>
+    </symbol>
+    <!-- Cacto -->
+    <symbol id="s-cacto" viewBox="0 0 90 130">
+      <path fill="#7B46F8" d="M40 10 c-9 0 -14 7 -14 16 v70 c0 14 10 24 24 24 s24 -10 24 -24 v-20 c0 -6 -9 -6 -9 0 v20 c0 9 -6 15 -15 15 s-15 -6 -15 -15 v-70 c0 -4 2 -7 5 -7 s5 3 5 7 v28 c0 6 9 6 9 0 v-28 c0 -9 -5 -16 -14 -16 z M12 46 c-7 0 -12 5 -12 12 v22 c0 10 8 18 18 18 c6 0 6 -9 0 -9 c-5 0 -9 -4 -9 -9 v-22 c0 -2 1 -3 3 -3 s3 1 3 3 v12 c0 6 9 6 9 0 v-12 c0 -7 -5 -12 -12 -12 z"/>
+    </symbol>
+    <!-- Coqueiro -->
+    <symbol id="s-coqueiro" viewBox="0 0 120 140">
+      <path fill="#111111" d="M62 38 c14 26 16 62 6 96 l22 0 c4 -38 -2 -74 -18 -98 z"/>
+      <g fill="#BEF424">
+        <path d="M64 40 c-2 -18 6 -32 20 -38 c2 12 -4 28 -16 40 z"/>
+        <path d="M66 42 c8 -14 24 -20 40 -16 c-6 12 -22 20 -38 20 z"/>
+        <path d="M64 44 c16 -2 30 6 36 20 c-14 2 -28 -6 -38 -16 z"/>
+        <path d="M62 42 c-16 -6 -32 -2 -42 10 c12 8 30 4 42 -6 z"/>
+        <path d="M60 38 c-12 -12 -14 -30 -6 -38 c8 8 12 24 10 36 z"/>
+      </g>
+    </symbol>
+    <!-- Coco -->
+    <symbol id="s-coco" viewBox="0 0 110 120">
+      <path fill="#FA51A2" d="M48 30 L38 8 L14 14 L17 24 L33 20 L42 38 Z"/>
+      <path fill="#BEF424" d="M55 20 L70 32 L62 44 L44 40 L36 28 C18 36 8 54 8 72 c0 26 21 46 47 46 s47 -20 47 -46 c0 -25 -20 -48 -47 -52 z"/>
+    </symbol>
+    <!-- Balões de fala -->
+    <symbol id="s-baloes" viewBox="0 0 130 100">
+      <path fill="#FA51A2" d="M56 6 h56 a12 12 0 0 1 12 12 v34 a12 12 0 0 1 -12 12 h-8 l4 16 -18 -16 h-34 a12 12 0 0 1 -12 -12 v-34 a12 12 0 0 1 12 -12 z"/>
+      <path fill="#7B46F8" d="M14 14 h58 a12 12 0 0 1 12 12 v30 a12 12 0 0 1 -12 12 h-40 l-18 16 4 -16 h-4 a12 12 0 0 1 -12 -12 v-30 a12 12 0 0 1 12 -12 z"/>
+      <path fill="#BEF424" d="M66 44 a24 22 0 1 1 -12 41 l-12 8 4 -13 a24 22 0 0 1 20 -36 z"/>
+    </symbol>
+    <!-- Caixas de som -->
+    <symbol id="s-som" viewBox="0 0 120 120">
+      <g fill="#FD8616">
+        <path d="M28 26 l8 -16 6 4 -8 16 z"/>
+        <path d="M52 20 l4 -18 7 2 -4 18 z"/>
+        <path d="M74 24 l-2 -18 7 -1 2 18 z"/>
+      </g>
+      <path fill="#FA51A2" d="M18 40 L52 34 L56 112 L24 116 Z"/>
+      <path fill="#FA51A2" d="M62 32 L98 36 L92 116 L60 112 Z"/>
+      <circle cx="38" cy="58" r="10" fill="none" stroke="#7B46F8" stroke-width="5"/>
+      <circle cx="38" cy="58" r="4" fill="#FD8616"/>
+      <circle cx="40" cy="88" r="7" fill="none" stroke="#BEF424" stroke-width="5"/>
+      <circle cx="78" cy="60" r="10" fill="none" stroke="#7B46F8" stroke-width="5"/>
+      <circle cx="78" cy="60" r="4" fill="#FD8616"/>
+      <circle cx="76" cy="90" r="7" fill="none" stroke="#BEF424" stroke-width="5"/>
+    </symbol>
+    <!-- Câmera (galeria) -->
+    <symbol id="s-camera" viewBox="0 0 100 80">
+      <rect x="6" y="18" width="88" height="56" rx="10" fill="currentColor"/>
+      <path d="M34 18 L40 6 L60 6 L66 18 Z" fill="currentColor"/>
+      <circle cx="50" cy="46" r="16" fill="none" stroke="#fff" stroke-width="6"/>
+    </symbol>
+    <!-- Instagram -->
+    <symbol id="s-insta" viewBox="0 0 24 24">
+      <rect x="2.5" y="2.5" width="19" height="19" rx="5.5" fill="none" stroke="currentColor" stroke-width="2"/>
+      <circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="2"/>
+      <circle cx="17.4" cy="6.6" r="1.4" fill="currentColor"/>
+    </symbol>
+  </defs>
+</svg>
+
+<!-- ================= NAV ================= -->
+<nav class="nav" aria-label="Navegação principal">
+  <a class="nav-marca" href="#inicio">
+    <svg class="estrela" style="color:var(--verde)" aria-hidden="true"><use href="#s-estrela" fill="currentColor"/></svg>
+    MEI MUNDO
+  </a>
+  <button class="nav-botao" aria-label="Abrir menu" aria-expanded="false" id="botaoMenu">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+  </button>
+  <ul class="nav-links" id="listaMenu">
+    <li><a href="#sobre">O Festival</a></li>
+    <li><a href="#info">Informações</a></li>
+    <li><a href="#galeria">Galeria</a></li>
+    <li><a href="#parceiros">Parceiros</a></li>
+    <li><a class="nav-insta" href="https://www.instagram.com/festivalmeimundo/" target="_blank" rel="noopener">@festivalmeimundo</a></li>
+  </ul>
+</nav>
+
+<!-- ================= HERO ================= -->
+<header class="hero" id="inicio">
+  <svg class="forma estrela-1" style="color:var(--laranja)" aria-hidden="true"><use href="#s-estrela" fill="currentColor"/></svg>
+  <svg class="forma estrela-2" style="color:var(--rosa)" aria-hidden="true"><use href="#s-estrela" fill="currentColor"/></svg>
+  <svg class="forma sol-1" aria-hidden="true"><use href="#s-sol"/></svg>
+  <svg class="forma cacto-1" aria-hidden="true"><use href="#s-cacto"/></svg>
+
+  <div class="hero-miolo">
+    <p class="hero-eyebrow">Festival Mei Mundo · UFPB · João Pessoa/PB</p>
+
+    <!-- SUBSTITUA-LOGO: troque este bloco pela imagem PNG oficial da marca -->
+    <div class="hero-logo" role="img" aria-label="Espaço reservado para a logo do festival">
+      Logo do festival aqui
+    </div>
+
+    <h1>
+      <span class="linha l-roxo">Onde <span class="torto-a">as</span></span>
+      <span class="linha l-rosa">Vozes <span class="torto-b">se</span></span>
+      <span class="linha l-laranja">Encontram</span>
+    </h1>
+
+    <p class="hero-sub">
+      <!-- EDITE-AQUI: frase de impacto do festival -->
+      Um encontro de pessoas, gerações e linguagens artísticas no coração
+      do Centro Histórico de João Pessoa.
+    </p>
+
+    <div class="hero-acoes">
+      <a class="botao botao-cheio" href="#info">Ver programação</a>
+      <a class="botao botao-vazado" href="#sobre">Saiba mais</a>
+    </div>
+  </div>
+</header>
+
+<!-- ================= FAIXA MARQUEE ================= -->
+<div class="faixa" aria-hidden="true">
+  <div class="faixa-trilho">
+    <span>Mei Mundo <i class="ponto">★</i> Onde as Vozes se Encontram <i class="ponto">★</i> João Pessoa <i class="ponto">★</i> UFPB <i class="ponto">★</i> Cultura <i class="ponto">★</i> Diversidade <i class="ponto">★</i></span>
+    <span>Mei Mundo <i class="ponto">★</i> Onde as Vozes se Encontram <i class="ponto">★</i> João Pessoa <i class="ponto">★</i> UFPB <i class="ponto">★</i> Cultura <i class="ponto">★</i> Diversidade <i class="ponto">★</i></span>
+  </div>
+</div>
+
+<!-- ================= SOBRE ================= -->
+<section class="secao sobre" id="sobre">
+  <svg class="forma cacto-2" aria-hidden="true"><use href="#s-cacto"/></svg>
+  <div class="miolo">
+    <span class="etiqueta">
+      <svg style="color:var(--verde)" aria-hidden="true"><use href="#s-estrela" fill="currentColor"/></svg>
+      O Festival
+    </span>
+    <div class="sobre-grade">
+      <div class="revelar">
+        <h2>Memória, território e expressão cultural</h2>
+        <!-- EDITE-AQUI: texto sobre o festival -->
+        <p>
+          O <strong>Festival Mei Mundo</strong> nasce do encontro entre diferentes
+          expressões culturais, pessoas e territórios. Inspirado no Centro Histórico
+          de João Pessoa, o festival celebra a cidade como um espaço vivo, onde
+          tradição e contemporaneidade se conectam continuamente.
+        </p>
+        <p>
+          Realizado pela comunidade da <strong>UFPB</strong>, o evento reúne música,
+          artes visuais, dança, literatura e cultura popular — amplificando vozes e
+          fortalecendo ideias de pertencimento, diversidade e transformação.
+        </p>
+      </div>
+      <div class="sobre-icones revelar">
+        <div class="sobre-icone"><svg aria-hidden="true"><use href="#s-baloes"/></svg><p>Diálogo e escuta</p></div>
+        <div class="sobre-icone"><svg aria-hidden="true"><use href="#s-som"/></svg><p>Vozes amplificadas</p></div>
+        <div class="sobre-icone"><svg aria-hidden="true"><use href="#s-coco"/></svg><p>Identidade praiana</p></div>
+        <div class="sobre-icone"><svg aria-hidden="true"><use href="#s-coqueiro"/></svg><p>Cultura e natureza</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= INFORMAÇÕES ================= -->
+<section class="secao info" id="info">
+  <svg class="forma sol-2" aria-hidden="true"><use href="#s-sol"/></svg>
+  <div class="miolo">
+    <span class="etiqueta">
+      <svg style="color:var(--roxo)" aria-hidden="true"><use href="#s-estrela" fill="currentColor"/></svg>
+      Informações
+    </span>
+    <h2 class="revelar">Tudo sobre a <em>próxima edição</em></h2>
+    <div class="cartoes">
+      <!-- EDITE-AQUI: preencha data, local e programação reais -->
+      <article class="cartao c-verde revelar">
+        <svg aria-hidden="true"><use href="#s-sol"/></svg>
+        <h3>Quando</h3>
+        <p>Data a confirmar — fique de olho no Instagram para o anúncio oficial da próxima edição.</p>
+      </article>
+      <article class="cartao c-rosa revelar">
+        <svg aria-hidden="true"><use href="#s-coqueiro"/></svg>
+        <h3>Onde</h3>
+        <p>Centro Histórico de João Pessoa — Paraíba. Local exato divulgado na programação.</p>
+      </article>
+      <article class="cartao c-laranja revelar">
+        <svg aria-hidden="true"><use href="#s-som"/></svg>
+        <h3>Programação</h3>
+        <p>Shows, feiras criativas, oficinas, rodas de conversa e apresentações de artistas locais.</p>
+      </article>
+      <article class="cartao c-branco revelar">
+        <svg aria-hidden="true"><use href="#s-baloes"/></svg>
+        <h3>Como participar</h3>
+        <p>Entrada gratuita e aberta ao público. Artistas e expositores: acompanhe as chamadas nas redes.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ================= GALERIA ================= -->
+<section class="secao galeria" id="galeria">
+  <div class="miolo">
+    <span class="etiqueta">
+      <svg style="color:var(--verde)" aria-hidden="true"><use href="#s-estrela" fill="currentColor"/></svg>
+      Galeria
+    </span>
+    <h2 class="revelar">Edições anteriores</h2>
+    <p class="galeria-sub revelar">Reviva os melhores momentos do festival. Clique em uma foto para ampliar.</p>
+    <div class="galeria-grade">
+      <!-- SUBSTITUA-FOTO: repita este bloco para cada foto -->
+      <button class="foto revelar" aria-label="Ampliar foto 1">
+        <div class="foto-vazia fv-1"><svg style="color:#fff"><use href="#s-camera"/></svg>Foto do evento</div>
+        <span class="foto-ano">2025</span>
+      </button>
+      <button class="foto revelar" aria-label="Ampliar foto 2">
+        <div class="foto-vazia fv-2"><svg style="color:#fff"><use href="#s-camera"/></svg>Foto do evento</div>
+        <span class="foto-ano">2025</span>
+      </button>
+      <button class="foto revelar" aria-label="Ampliar foto 3">
+        <div class="foto-vazia fv-3"><svg style="color:#fff"><use href="#s-camera"/></svg>Foto do evento</div>
+        <span class="foto-ano">2025</span>
+      </button>
+      <button class="foto revelar" aria-label="Ampliar foto 4">
+        <div class="foto-vazia fv-4"><svg style="color:#111"><use href="#s-camera"/></svg>Foto do evento</div>
+        <span class="foto-ano">2024</span>
+      </button>
+      <button class="foto revelar" aria-label="Ampliar foto 5">
+        <div class="foto-vazia fv-2"><svg style="color:#fff"><use href="#s-camera"/></svg>Foto do evento</div>
+        <span class="foto-ano">2024</span>
+      </button>
+      <button class="foto revelar" aria-label="Ampliar foto 6">
+        <div class="foto-vazia fv-1"><svg style="color:#fff"><use href="#s-camera"/></svg>Foto do evento</div>
+        <span class="foto-ano">2024</span>
+      </button>
+      <button class="foto revelar" aria-label="Ampliar foto 7">
+        <div class="foto-vazia fv-4"><svg style="color:#111"><use href="#s-camera"/></svg>Foto do evento</div>
+        <span class="foto-ano">2024</span>
+      </button>
+      <button class="foto revelar" aria-label="Ampliar foto 8">
+        <div class="foto-vazia fv-3"><svg style="color:#fff"><use href="#s-camera"/></svg>Foto do evento</div>
+        <span class="foto-ano">2024</span>
+      </button>
+    </div>
+  </div>
+</section>
+
+<!-- Lightbox da galeria -->
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Foto ampliada">
+  <button class="lightbox-fechar" id="fecharLightbox" aria-label="Fechar">✕</button>
+  <div id="lightboxConteudo"></div>
+</div>
+
+<!-- ================= PARCEIROS ================= -->
+<section class="secao parceiros" id="parceiros">
+  <div class="miolo">
+    <span class="etiqueta">
+      <svg style="color:var(--verde)" aria-hidden="true"><use href="#s-estrela" fill="currentColor"/></svg>
+      Parceiros
+    </span>
+    <h2 class="revelar">Quem faz o festival <em>acontecer</em></h2>
+    <p class="parceiros-sub revelar">O Mei Mundo é construído a muitas mãos, com o apoio de instituições e marcas que acreditam na cultura.</p>
+
+    <div class="parceiros-categoria cat-realizacao revelar">
+      <h3>Realização</h3>
+      <div class="logos">
+        <!-- SUBSTITUA-PARCEIRO -->
+        <div class="logo-caixa"><div class="logo-vazio">Logo UFPB</div></div>
+        <div class="logo-caixa"><div class="logo-vazio">Logo do parceiro</div></div>
+      </div>
+    </div>
+
+    <div class="parceiros-categoria cat-patrocinio revelar">
+      <h3>Patrocínio</h3>
+      <div class="logos">
+        <div class="logo-caixa"><div class="logo-vazio">Logo do parceiro</div></div>
+        <div class="logo-caixa"><div class="logo-vazio">Logo do parceiro</div></div>
+        <div class="logo-caixa"><div class="logo-vazio">Logo do parceiro</div></div>
+      </div>
+    </div>
+
+    <div class="parceiros-categoria cat-apoio revelar">
+      <h3>Apoio</h3>
+      <div class="logos">
+        <div class="logo-caixa"><div class="logo-vazio">Logo do parceiro</div></div>
+        <div class="logo-caixa"><div class="logo-vazio">Logo do parceiro</div></div>
+        <div class="logo-caixa"><div class="logo-vazio">Logo do parceiro</div></div>
+        <div class="logo-caixa"><div class="logo-vazio">Logo do parceiro</div></div>
+      </div>
+    </div>
+
+    <div class="parceiros-cta revelar">
+      <p>Quer apoiar a próxima edição do festival? Vamos conversar!</p>
+      <!-- EDITE-AQUI: e-mail de contato -->
+      <a class="botao botao-cheio" href="mailto:contato@festivalmeimundo.com.br">Seja um parceiro</a>
+    </div>
+  </div>
+</section>
+
+<!-- ================= RODAPÉ ================= -->
+<footer class="rodape">
+  <svg class="forma coqueiro-1" aria-hidden="true"><use href="#s-coqueiro"/></svg>
+  <div class="rodape-grade">
+    <div>
+      <h3>Mei <span class="v">Mundo</span> <span class="r">★</span></h3>
+      <p>Onde as vozes se encontram.<br>Festival cultural da UFPB — João Pessoa, Paraíba.</p>
+      <a class="rodape-insta" href="https://www.instagram.com/festivalmeimundo/" target="_blank" rel="noopener">
+        <svg aria-hidden="true"><use href="#s-insta"/></svg> @festivalmeimundo
+      </a>
+    </div>
+    <div>
+      <h3>Navegue</h3>
+      <ul>
+        <li><a href="#sobre">O Festival</a></li>
+        <li><a href="#info">Informações</a></li>
+        <li><a href="#galeria">Galeria</a></li>
+        <li><a href="#parceiros">Parceiros</a></li>
+      </ul>
+    </div>
+    <div>
+      <h3>Contato</h3>
+      <ul>
+        <!-- EDITE-AQUI: contatos reais -->
+        <li><a href="mailto:contato@festivalmeimundo.com.br">contato@festivalmeimundo.com.br</a></li>
+        <li><p>João Pessoa · Paraíba · Brasil</p></li>
+      </ul>
+    </div>
+  </div>
+  <div class="rodape-fim">
+    <p>© 2026 Festival Mei Mundo — Onde as Vozes se Encontram.</p>
+    <p>Identidade visual: Marianna Lemos.</p>
+  </div>
+</footer>
+
+<script>
+/* ===== Menu mobile ===== */
+const botaoMenu = document.getElementById('botaoMenu');
+const listaMenu = document.getElementById('listaMenu');
+botaoMenu.addEventListener('click', () => {
+  const aberto = listaMenu.classList.toggle('aberto');
+  botaoMenu.setAttribute('aria-expanded', aberto);
+});
+listaMenu.querySelectorAll('a').forEach(a =>
+  a.addEventListener('click', () => {
+    listaMenu.classList.remove('aberto');
+    botaoMenu.setAttribute('aria-expanded', 'false');
+  })
+);
+
+/* ===== Animação de entrada ao rolar ===== */
+const observador = new IntersectionObserver(entradas => {
+  entradas.forEach(e => {
+    if (e.isIntersecting) { e.target.classList.add('visivel'); observador.unobserve(e.target); }
+  });
+}, { threshold: .12 });
+document.querySelectorAll('.revelar').forEach(el => observador.observe(el));
+
+/* ===== Lightbox da galeria ===== */
+const lightbox = document.getElementById('lightbox');
+const conteudo = document.getElementById('lightboxConteudo');
+const fechar = document.getElementById('fecharLightbox');
+
+document.querySelectorAll('.foto').forEach(botao => {
+  botao.addEventListener('click', () => {
+    const img = botao.querySelector('img');
+    conteudo.innerHTML = '';
+    if (img) {
+      const grande = img.cloneNode();
+      grande.removeAttribute('loading');
+      conteudo.appendChild(grande);
+    } else {
+      // Placeholder enquanto as fotos reais não são adicionadas
+      conteudo.appendChild(botao.querySelector('.foto-vazia').cloneNode(true));
+    }
+    lightbox.classList.add('ativo');
+    fechar.focus();
+    document.body.style.overflow = 'hidden';
+  });
+});
+function fecharLb(){
+  lightbox.classList.remove('ativo');
+  document.body.style.overflow = '';
+}
+fechar.addEventListener('click', fecharLb);
+lightbox.addEventListener('click', e => { if (e.target === lightbox) fecharLb(); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && lightbox.classList.contains('ativo')) fecharLb(); });
+</script>
+</body>
+</html>
